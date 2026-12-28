@@ -10,6 +10,8 @@
 [![No runtime dependencies](https://img.shields.io/badge/runtime-dependency%20free-315f48)](#architecture)
 [![Local-first](https://img.shields.io/badge/privacy-local%20only-315f48)](#privacy)
 
+**[Open FormReady live demo →](https://formready-six.vercel.app/)**
+
 ## The problem
 
 Applicants often discover a word limit, missing portfolio link, missing supporting document, or conflicting instruction only after opening a live application form. Ordinary form builders such as [forms.app](https://forms.app/en/features) are designed for the form owner to collect and validate responses. FormReady is for the person **preparing to submit** an existing form: transform the instructions into a self-contained checklist without scraping the original form, granting credentials, or uploading documents.
