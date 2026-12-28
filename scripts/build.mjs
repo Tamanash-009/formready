@@ -1,0 +1,1 @@
+import{mkdir,cp,copyFile}from 'node:fs/promises';await mkdir('dist',{recursive:true});await cp('public','dist',{recursive:true});await copyFile('src/app.js','dist/app.js');await copyFile('src/core.js','dist/core.js');console.log('Static release built: dist/');
