@@ -9,14 +9,21 @@ export function parseRequirements(raw){
  if(lines.length>LIMITS.maxLines)throw new Error('Keep one checklist to 80 requirements.');
  if(lines.some(l=>l.length>LIMITS.maxLine))throw new Error('Keep each requirement under 300 characters.');
  return lines.map((line,i)=>{
- const optional=/\boptional\b/i.test(line), required=/\brequired\b|\*$|\bmandatory\b/i.test(line);
+ const negativeRequired=/\b(?:not\s+|non[-\s]+)(?:required|mandatory)\b/gi;
+ const negativeOptional=/\b(?:not\s+|non[-\s]+)optional\b/gi;
+ const withoutNegations=line.replace(negativeRequired,' ').replace(negativeOptional,' ');
+ const optional=/\boptional\b/i.test(withoutNegations)||[...line.matchAll(negativeRequired)].length>0;
+ const required=/\brequired\b|\*$|\bmandatory\b/i.test(withoutNegations)||[...line.matchAll(negativeOptional)].length>0;
  const rules=[];
  const re=/\b(max(?:imum)?|min(?:imum)?|at most|at least|up to)\s*[:=]?\s*(\d{1,6})\s*(characters?|chars?|words?)\b/gi;
  for(const match of line.matchAll(re)){ const n=safeNumber(match[2]);if(n!==null)rules.push({type:/^min|at least/i.test(match[1])?'min':'max',n,unit:/word/i.test(match[3])?'words':'characters'}); }
  const email=/\b(?:type:\s*email|valid email|email address)\b/i.test(line);
  const url=/\b(?:type:\s*url|https? url|valid url|portfolio url)\b/i.test(line);
  const manual=/\b(?:upload|attachment|document|certificate|consent|signature|transcript|scan|pdf|photo|eligibility)\b/i.test(line);
- return {id:i+1,label:line,required:!optional||required,explicitRequired:required,explicitOptional:optional,rules,type:manual?'manual':email?'email':url?'url':'text'};
+ // The textarea uses a UTF-16 length cap. A text draft cannot contain more Unicode code points
+ // than that cap, or more than ceil(cap/2) whitespace-separated one-character words.
+ const beyondEditor=rules.some(r=>r.type==='min'&&r.n>(r.unit==='words'?Math.ceil(LIMITS.maxValue/2):LIMITS.maxValue));
+ return {id:i+1,label:line,required:!optional||required,explicitRequired:required,explicitOptional:optional,rules,type:manual||beyondEditor?'manual':email?'email':url?'url':'text',manualReason:beyondEditor?'Minimum length exceeds this app’s 2,000-character draft capacity. Check the answer in the original form and confirm manually.':''};
  });
 }
 export function contradictions(row){
@@ -31,7 +38,7 @@ export function inspect(row,state={}){
  const value=typeof state.value==='string'?state.value.trim():'';
  if(state.status==='blocked')return {kind:'blocked',issues:['You marked this as blocked.']};
  if(state.status==='skip')return row.required?{kind:'missing',issues:['Required items cannot be skipped.']}:{kind:'skipped',issues:[]};
- if(row.type==='manual'){if(state.status==='done')return {kind:'ready',issues:[]};return {kind:'review',issues:['Confirm this item manually.']}}
+ if(row.type==='manual'){if(state.status==='done')return {kind:'ready',issues:[]};return {kind:'review',issues:[row.manualReason||'Confirm this item manually.']}}
  if(!value) return {kind:row.required?'missing':'optional',issues:[row.required?'Add a draft value.':'Optional; leave blank if not relevant.']};
  if(row.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))issues.push('Enter a plausible email address.');
  if(row.type==='url'){try{const parsed=new URL(value);if(!['http:','https:'].includes(parsed.protocol)||!parsed.hostname.includes('.')||parsed.username||parsed.password)throw Error()}catch{issues.push('Enter a public http(s) URL without credentials.');}}

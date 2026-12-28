@@ -16,7 +16,7 @@ with sync_playwright() as p:
     assert page.locator("#ready").inner_text()=="5"
     assert page.locator("#action").inner_text()=="2"
     page.evaluate("window.scrollTo(0,0)")
-    page.screenshot(path="docs/preview-desktop.png")
+    if not os.environ.get("FORMREADY_NO_SCREENSHOTS"):page.screenshot(path="docs/preview-desktop.png")
     page.locator("#value-4").fill("I build accessible practical web applications for students and help communities share software skills together.")
     assert page.locator("#action").inner_text()=="1"
     page.locator("#status-6").select_option("done")
@@ -35,6 +35,16 @@ with sync_playwright() as p:
     page.locator("#build").click()
     assert page.locator("#row-1 .badge").text_content()=="Conflict"
     assert page.locator("#row-2 .badge").text_content()=="Missing"
+    page.locator("#requirements").fill("1. Essay (required, min 3000 characters)\n2. Portfolio link not required")
+    page.locator("#build").click()
+    assert page.locator("#row-1 .badge").text_content()=="Confirm"
+    assert "2,000-character draft capacity" in page.locator("#row-1 .issues").inner_text()
+    assert page.locator("#value-1").count()==0
+    assert page.locator("#row-2 .badge").text_content()=="Optional"
+    page.locator("#status-2").select_option("skip")
+    assert page.locator("#row-2 .badge").text_content()=="Skipped"
+    page.locator("#status-1").select_option("done")
+    assert page.locator("#percent").inner_text()=="100%"
     page.wait_for_function("navigator.serviceWorker.controller !== null")
     ctx.set_offline(True)
     page.reload()
@@ -48,9 +58,9 @@ with sync_playwright() as p:
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
     page.set_viewport_size({"width":390,"height":844})
     page.evaluate("window.scrollTo(0,0)")
-    page.screenshot(path="docs/preview-mobile.png")
+    if not os.environ.get("FORMREADY_NO_SCREENSHOTS"):page.screenshot(path="docs/preview-mobile.png")
     page.locator("#headline").scroll_into_view_if_needed()
-    page.screenshot(path="docs/preview-mobile-status.png")
+    if not os.environ.get("FORMREADY_NO_SCREENSHOTS"):page.screenshot(path="docs/preview-mobile-status.png")
     page.locator("#menu").click()
     page.locator("#mobileAbout").click()
     assert page.locator("#aboutDialog").is_visible()

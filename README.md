@@ -30,7 +30,7 @@ Applicants often discover a word limit, missing portfolio link, missing supporti
 ## Quick start
 
 1. Paste one field or instruction per line.
-2. Mark optional fields explicitly. Everything else defaults to required.
+2. Mark optional fields explicitly (`optional` or `not required`). Everything else defaults to required.
 3. Click **Create checklist**.
 4. Draft values, review evidence, or mark blockers.
 5. Check your actual form's requirements before you submit. Download a status report if helpful.
@@ -63,14 +63,14 @@ The interface uses a warm paper-and-forest palette and an editorial layout so th
 | Input pattern | Behavior |
 | --- | --- |
 | `required`, `mandatory`, final `*` | Required field |
-| `optional` | Optional unless a contradictory required marker is present |
+| `optional`, `not required`, `not mandatory` | Optional unless a contradictory positive required marker is present |
 | `min 12 words`, `at least 12 words` | Minimum word count |
 | `max 280 characters`, `up to 280 characters` | Maximum character count |
 | `email address`, `type: email` | Basic syntactic email check |
 | `portfolio URL`, `type: url`, `valid URL` | Plausible HTTP(S) URL; credentials rejected |
 | Upload, proof document, consent, eligibility, etc. | Manual confirmation; not automatic verification |
 
-Words are counted by whitespace. Characters are counted as Unicode code points. This may not match a particular provider's counting method.
+Words are counted by whitespace. Characters are counted as Unicode code points. This may not match a particular provider's counting method. Draft text is limited to 2,000 UTF-16 code units. A minimum that cannot fit in the editor is explicitly routed to manual review of the original form instead of trapping the user in an impossible draft-validation state.
 
 ## Architecture
 
@@ -122,11 +122,12 @@ Browser screenshots in this README were captured from the built app using only t
 
 | Verification | Result |
 | --- | --- |
-| Deterministic unit tests | 12/12 passed |
+| Deterministic unit tests | 16/16 passed |
 | Static production build | Passed |
 | Fictional sample and edit flow | Passed |
 | Actual text file download and default redaction | Passed |
 | Conflicting requirements and missing mandatory field | Passed |
+| Explicit not-required wording and minimum beyond draft capacity | Passed in unit and browser tests |
 | Offline cached-shell reload and new sample | Passed |
 | Responsive screen widths 360/375/390/768px | No horizontal overflow |
 | Phone menu and guide | Passed in Chromium |
