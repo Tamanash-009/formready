@@ -88,6 +88,8 @@ Words are counted by whitespace. Characters are counted as Unicode code points. 
 
 ## Architecture
 
+![FormReady architecture: deterministic parsing and user draft feed a local checklist, transparent validation, blocker status and redacted download](docs/architecture.svg)
+
 ```mermaid
 flowchart LR
   A[Copied instructions] --> B[Deterministic parser]
