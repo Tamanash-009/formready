@@ -1,0 +1,98 @@
+<svg role="img" aria-label="FormReady architecture" width="636pt" height="405pt"
+ viewBox="0.00 0.00 636.40 405.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(25.2 380.2)">
+<title>architecture</title>
+<polygon fill="#f7f8fa" stroke="transparent" points="-25.2,25.2 -25.2,-380.2 611.2,-380.2 611.2,25.2 -25.2,25.2"/>
+<text text-anchor="middle" x="148" y="-334.2" font-family="DejaVu Sans" font-size="21.00" fill="#1c2532">FormReady &#160;/ &#160;Architecture</text>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#315f48" stroke-width="1.65" d="M75,-287.7C75,-279.39 75,-269.28 75,-260.14"/>
+<polygon fill="#315f48" stroke="#315f48" stroke-width="1.65" points="77.73,-259.9 75,-252.1 72.27,-259.9 77.73,-259.9"/>
+</g>
+<!-- B&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#315f48" stroke-width="1.65" d="M124.89,-215.97C154.28,-205.93 191.59,-193.19 222.25,-182.72"/>
+<polygon fill="#315f48" stroke="#315f48" stroke-width="1.65" points="223.39,-185.21 229.89,-180.11 221.63,-180.05 223.39,-185.21"/>
+</g>
+<!-- C&#45;&gt;E -->
+<g id="edge4" class="edge">
+<title>C&#45;&gt;E</title>
+<path fill="none" stroke="#315f48" stroke-width="1.65" d="M280,-143.7C280,-135.39 280,-125.28 280,-116.14"/>
+<polygon fill="#315f48" stroke="#315f48" stroke-width="1.65" points="282.73,-115.9 280,-108.1 277.27,-115.9 282.73,-115.9"/>
+</g>
+<!-- D&#45;&gt;C -->
+<g id="edge3" class="edge">
+<title>D&#45;&gt;C</title>
+<path fill="none" stroke="#315f48" stroke-width="1.65" d="M280,-215.7C280,-207.39 280,-197.28 280,-188.14"/>
+<polygon fill="#315f48" stroke="#315f48" stroke-width="1.65" points="282.73,-187.9 280,-180.1 277.27,-187.9 282.73,-187.9"/>
+</g>
+<!-- E&#45;&gt;F -->
+<g id="edge5" class="edge">
+<title>E&#45;&gt;F</title>
+<path fill="none" stroke="#315f48" stroke-width="1.65" d="M256.03,-71.88C242.98,-62.55 226.69,-50.92 212.71,-40.94"/>
+<polygon fill="#315f48" stroke="#315f48" stroke-width="1.65" points="214,-38.5 206.07,-36.19 210.83,-42.94 214,-38.5"/>
+</g>
+<!-- E&#45;&gt;G -->
+<g id="edge6" class="edge">
+<title>E&#45;&gt;G</title>
+<path fill="none" stroke="#315f48" stroke-width="1.65" d="M303.97,-71.88C317.02,-62.55 333.31,-50.92 347.29,-40.94"/>
+<polygon fill="#315f48" stroke="#315f48" stroke-width="1.65" points="349.17,-42.94 353.93,-36.19 346,-38.5 349.17,-42.94"/>
+</g>
+<!-- H&#45;&gt;C -->
+<g id="edge7" class="edge">
+<title>H&#45;&gt;C</title>
+<path fill="none" stroke="#315f48" stroke-width="1.65" d="M444.95,-215.97C413.56,-205.89 373.69,-193.08 341,-182.59"/>
+<polygon fill="#315f48" stroke="#315f48" stroke-width="1.65" points="341.55,-179.9 333.29,-180.11 339.88,-185.09 341.55,-179.9"/>
+</g>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#ffffff" stroke="#b8c6d1" stroke-width="1.35" d="M134.5,-324C134.5,-324 15.5,-324 15.5,-324 9.5,-324 3.5,-318 3.5,-312 3.5,-312 3.5,-300 3.5,-300 3.5,-294 9.5,-288 15.5,-288 15.5,-288 134.5,-288 134.5,-288 140.5,-288 146.5,-294 146.5,-300 146.5,-300 146.5,-312 146.5,-312 146.5,-318 140.5,-324 134.5,-324"/>
+<text text-anchor="middle" x="75" y="-302.9" font-family="DejaVu Sans" font-size="12.00" fill="#1c2532">Copied instructions</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#ffffff" stroke="#b8c6d1" stroke-width="1.35" d="M138,-252C138,-252 12,-252 12,-252 6,-252 0,-246 0,-240 0,-240 0,-228 0,-228 0,-222 6,-216 12,-216 12,-216 138,-216 138,-216 144,-216 150,-222 150,-228 150,-228 150,-240 150,-240 150,-246 144,-252 138,-252"/>
+<text text-anchor="middle" x="75" y="-230.9" font-family="DejaVu Sans" font-size="12.00" fill="#1c2532">Deterministic parser</text>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#ffffff" stroke="#b8c6d1" stroke-width="1.35" d="M341,-180C341,-180 219,-180 219,-180 213,-180 207,-174 207,-168 207,-168 207,-156 207,-156 207,-150 213,-144 219,-144 219,-144 341,-144 341,-144 347,-144 353,-150 353,-156 353,-156 353,-168 353,-168 353,-174 347,-180 341,-180"/>
+<text text-anchor="middle" x="280" y="-158.9" font-family="DejaVu Sans" font-size="12.00" fill="#1c2532">Client&#45;side checklist</text>
+</g>
+<!-- D -->
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#ffffff" stroke="#b8c6d1" stroke-width="1.35" d="M368,-252C368,-252 192,-252 192,-252 186,-252 180,-246 180,-240 180,-240 180,-228 180,-228 180,-222 186,-216 192,-216 192,-216 368,-216 368,-216 374,-216 380,-222 380,-228 380,-228 380,-240 380,-240 380,-246 374,-252 368,-252"/>
+<text text-anchor="middle" x="280" y="-230.9" font-family="DejaVu Sans" font-size="12.00" fill="#1c2532">Draft text and manual status</text>
+</g>
+<!-- E -->
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#ffffff" stroke="#b8c6d1" stroke-width="1.35" d="M348.5,-108C348.5,-108 211.5,-108 211.5,-108 205.5,-108 199.5,-102 199.5,-96 199.5,-96 199.5,-84 199.5,-84 199.5,-78 205.5,-72 211.5,-72 211.5,-72 348.5,-72 348.5,-72 354.5,-72 360.5,-78 360.5,-84 360.5,-84 360.5,-96 360.5,-96 360.5,-102 354.5,-108 348.5,-108"/>
+<text text-anchor="middle" x="280" y="-86.9" font-family="DejaVu Sans" font-size="12.00" fill="#1c2532">Transparent validation</text>
+</g>
+<!-- F -->
+<g id="node6" class="node">
+<title>F</title>
+<path fill="#ffffff" stroke="#b8c6d1" stroke-width="1.35" d="M249.5,-36C249.5,-36 114.5,-36 114.5,-36 108.5,-36 102.5,-30 102.5,-24 102.5,-24 102.5,-12 102.5,-12 102.5,-6 108.5,0 114.5,0 114.5,0 249.5,0 249.5,0 255.5,0 261.5,-6 261.5,-12 261.5,-12 261.5,-24 261.5,-24 261.5,-30 255.5,-36 249.5,-36"/>
+<text text-anchor="middle" x="182" y="-14.9" font-family="DejaVu Sans" font-size="12.00" fill="#1c2532">Progress and blockers</text>
+</g>
+<!-- G -->
+<g id="node7" class="node">
+<title>G</title>
+<path fill="#ffffff" stroke="#b8c6d1" stroke-width="1.35" d="M452.5,-36C452.5,-36 303.5,-36 303.5,-36 297.5,-36 291.5,-30 291.5,-24 291.5,-24 291.5,-12 291.5,-12 291.5,-6 297.5,0 303.5,0 303.5,0 452.5,0 452.5,0 458.5,0 464.5,-6 464.5,-12 464.5,-12 464.5,-24 464.5,-24 464.5,-30 458.5,-36 452.5,-36"/>
+<text text-anchor="middle" x="378" y="-14.9" font-family="DejaVu Sans" font-size="12.00" fill="#1c2532">Redacted text download</text>
+</g>
+<!-- H -->
+<g id="node8" class="node">
+<title>H</title>
+<path fill="#e8f0f2" stroke="#315f48" stroke-width="1.35" d="M574,-252C574,-252 422,-252 422,-252 416,-252 410,-246 410,-240 410,-240 410,-228 410,-228 410,-222 416,-216 422,-216 422,-216 574,-216 574,-216 580,-216 586,-222 586,-228 586,-228 586,-240 586,-240 586,-246 580,-252 574,-252"/>
+<text text-anchor="middle" x="498" y="-230.9" font-family="DejaVu Sans" font-size="12.00" fill="#1c2532">Service worker app shell</text>
+</g>
+</g>
+</svg>
