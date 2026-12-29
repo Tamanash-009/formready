@@ -12,11 +12,25 @@
 
 **[Open FormReady live demo →](https://formready-six.vercel.app/)**
 
+## App preview
+
+![Actual FormReady desktop sample with seven requirement cards and two outstanding actions](docs/preview-desktop.png)
+
+*Actual application screenshot with fictional demonstration data.*
+
+## Who it is for and why it matters
+
+| Audience | Problem | What they can do |
+| --- | --- | --- |
+| Students applying for internships or ambassador programs | Missing a proof document, portfolio link, or minimum statement length | Paste the requirements, draft answers and filter outstanding items before opening the official form. |
+| Scholarship and grant applicants | Multiple constraints spread across an application notice | Track supported limits, required items and manual evidence confirmations in one local checklist. |
+| Career mentors or campus application workshops | Reviewing readiness without collecting sensitive answers | Encourage applicants to export a redacted status summary; only the applicant decides what to share. |
+
+**Why use it instead of a blank to-do list?** FormReady connects each supported requirement to the relevant validation rule, highlights conflicts, and reports blockers without exporting draft answers. It is an additional review step, not submission or eligibility verification.
+
 ## The problem
 
 Applicants often discover a word limit, missing portfolio link, missing supporting document, or conflicting instruction only after opening a live application form. Ordinary form builders such as [forms.app](https://forms.app/en/features) are designed for the form owner to collect and validate responses. FormReady is for the person **preparing to submit** an existing form: transform the instructions into a self-contained checklist without scraping the original form, granting credentials, or uploading documents.
-
-![Actual FormReady desktop sample with seven requirement cards and two outstanding actions](docs/preview-desktop.png)
 
 ## What it does
 
