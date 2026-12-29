@@ -31,12 +31,13 @@ with sync_playwright() as p:
     assert "Alex Morgan" not in content and "alex@example.edu" not in content and "Portfolio URL" not in content
     assert "7/7 completed" in content
     page.locator("#requirements").fill("1. Essay required min 50 words max 10 words\n2. Email address required")
-    page.on("dialog",lambda d:d.accept())
     page.locator("#build").click()
+    page.locator("#confirmReplace").click()
     assert page.locator("#row-1 .badge").text_content()=="Conflict"
     assert page.locator("#row-2 .badge").text_content()=="Missing"
     page.locator("#requirements").fill("1. Essay (required, min 3000 characters)\n2. Portfolio link not required")
     page.locator("#build").click()
+    page.locator("#confirmReplace").click()
     assert page.locator("#row-1 .badge").text_content()=="Confirm"
     assert "2,000-character draft capacity" in page.locator("#row-1 .issues").inner_text()
     assert page.locator("#value-1").count()==0
